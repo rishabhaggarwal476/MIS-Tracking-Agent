@@ -4,20 +4,36 @@ Each month, portfolio companies send an MIS spreadsheet. This turns it into chec
 
 ![Company review](screenshots/03-company-review.png)
 
-- **Install:** [MIS-to-Insights-Claude-Skill.zip](MIS-to-Insights-Claude-Skill.zip)
+- **Install:** [follow the five steps](#quick-start)
 - **See the output first:** [sample monthly review (PDF)](samples/NeuroLens_Portfolio_Review_2026-12.pdf), [sample quarterly update (PDF)](samples/NeuroLens_Investor_Update_FY27_Q3.pdf)
 
 ## Quick Start
 
-1. Download [the Skill ZIP](MIS-to-Insights-Claude-Skill.zip). Keep it zipped.
-2. In Claude: Customize > Skills > + > Create skill > Upload a skill.
-3. Start a new chat and paste the prompt in [START-HERE.md](START-HERE.md).
-4. Open the dashboard and choose Explore Demo or Set Up My Own Agent.
-5. For your own portfolio, use the recommended defaults and upload one MIS file.
+1. **Download the installer.** Open [MIS-to-Insights-Claude-Skill.zip](MIS-to-Insights-Claude-Skill.zip). If GitHub shows a file page instead of downloading, choose **View raw** or the **Download raw file** arrow at the top right. Keep the ZIP zipped. If your browser unzips it, download it again with automatic opening switched off.
+2. **Open Plugins.** In Claude on the web, choose **Plugins** in the sidebar, or go to [claude.ai/plugins](https://claude.ai/plugins).
+3. **Upload it.** Choose **Add**, then **Upload plugin**, and select the ZIP.
+4. **Check it is on.** MIS-to-Insights should appear under **Your plugins** and be switched on.
+5. **Start a new chat and paste this:**
+
+```text
+I have installed MIS-to-Insights. Use the bundled Artifact template to create my private portfolio dashboard. First offer Explore Demo or Set Up My Own Agent. Use recommended defaults. For the demo, open NeuroLens and show me how to verify a calculation and test next month’s MIS. For my own portfolio, help me add a company, upload an MIS, choose priority metrics and generate my first review. Offer Google Sheets, Drive, Notion and Connected Artifacts only as needed. Tell me what is saved and where.
+```
+
+Claude creates your private dashboard and offers **Explore Demo** or **Set Up My Own Agent**.
+
+**Which ZIP?** Only `MIS-to-Insights-Claude-Skill.zip` installs. GitHub's **Code > Download ZIP** gives you the whole repository, which is not an installer.
+
+**No Plugins in your sidebar?** Your account still has the older layout. Use **Customize > Skills > + > + Create skill > Upload a skill**.
+
+**Option missing or upload refused?** Code execution must be on: **Settings > Capabilities > Code execution and file creation** (newer layout: **Create and edit files**). On Team and Enterprise plans an owner controls this, and whether people may upload their own Skills.
+
+Menu names checked against Anthropic's [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on 23 December 2026.
 
 ## Try the Demo
 
-NeuroLens is a fictional company with six months of figures. The demo is kept apart from your portfolio, and **Reset Demo** restores it at any time. You can also open [the demo page](demo/MIS-to-Insights_Dashboard.html) without installing: download it, then open it in a browser.
+NeuroLens is a fictional company with six months of figures. **Explore Demo** is always at the top right of the dashboard, on the dark bar, so you can come back to it at any time. While you are in it, the bar shows **Demo Mode**, **Return to My Portfolio** and **Reset Demo**. Returning puts you back on the company, month and filters you left. Demo changes stay in the demo.
+
+To look before installing, open [the demo page](demo/MIS-to-Insights_Dashboard.html). GitHub shows its code, so use **Download raw file**, then open the downloaded file in a browser.
 
 Choose **Verify in five minutes**. Each expected result was worked out from the workbook's cells with separate arithmetic.
 
@@ -64,7 +80,7 @@ Everything above works without any connection.
 
 | Connection | What it does | Tested for this release |
 |---|---|---|
-| Another Artifact, direct | Reads or writes approved records when that Artifact has the connection module and allows your dashboard | Between two pages in a browser, not between two live Artifacts |
+| Another Artifact, direct | Reads or writes approved records when that Artifact has the connection module and allows your dashboard | Between two pages in a browser, not between two live Artifacts. Blocked in Demo Mode |
 | Another Artifact, through Claude | You ask Claude in a chat. Labelled Manual sync | Live write and read of one disposable record |
 | Any link without the module | Opens it. Labelled Reference only | Yes |
 | Google Sheets, Google Drive, Notion | Claude reads or files records when you have connected them | Not tested live. Manual import works |
@@ -78,7 +94,7 @@ Details: [Connected Artifacts](source/mis-to-insights/references/connected-artif
 
 | Part of an existing plan | Optional |
 |---|---|
-| Uploading a Skill, with code execution on. Anthropic lists this for Free, Pro, Max, Team and Enterprise; on Team and Enterprise an owner may need to allow it | Google Drive, Google Sheets, Notion |
+| Uploading a Skill, with code execution on. Anthropic lists Skills for Free, Pro, Max, Ultra, Team and Enterprise; on Team and Enterprise an owner may need to allow it | Google Drive, Google Sheets, Notion |
 | Creating a private Artifact. Its database depends on your plan and organisation settings. Without it, work stays in one browser | A second Artifact to exchange records with |
 
 No server, paid API or extra subscription is used. Limits and availability change, so check [Anthropic's help centre](https://support.claude.com).
@@ -93,7 +109,8 @@ Your files stay in your Claude account and browser. The scripts make no network 
 - Collections are estimated from receivables unless the MIS reports them. The review says so.
 - Default thresholds are starting points, not advice. Set your own.
 - Nothing runs in the background. Reminders and alerts appear when a file is processed.
-- Installation has not been tested in a second Claude account.
+- Installation has been checked against Anthropic's documentation, not by installing in a second Claude account.
+- The dashboard is always light. It has no dark theme.
 
 ## In this repository
 
