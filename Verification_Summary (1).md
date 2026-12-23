@@ -1,8 +1,25 @@
-# Verification results, version 1.3
+# Verification results, version 1.4
 
 Checked on 23 December 2026. **Ready to use. Three checks still need a live account or a published repository, listed at the end.**
 
-## Reviewer feedback
+## Fixed in 1.4: company form dropdowns
+
+**Cause.** Business Model and Investment Stage used a browser suggestion list. It draws an arrow, but depends on a browser popup that does not reliably appear in an embedded page, and it hides options that do not match text already in the field. Investment Stage is now a normal menu, like the others in the form. Business Model is a tick list.
+
+| Requirement | Result |
+|---|---|
+| Both open when clicked | Passed, by mouse, touch and keyboard |
+| All 18 business models and 13 stages visible, scrollable, selectable | Passed. Each option was selected or checked for being covered |
+| Not hidden or clipped | Passed at 1366 x 800, 1366 x 520, 820 x 600 and 390 x 700 |
+| Several business models, and Other with your own text | Passed |
+| Saved, and kept after reopening and after two MIS uploads | Passed |
+| Changed and cleared in Edit Company | Passed |
+| Existing records unaffected | Passed. Earlier wording stays letter for letter |
+| All other dropdowns in both forms | Passed after two fixes: the Team menu opened empty when no managers existed, and Assign failed when the form was opened from the ⋯ menu |
+
+The page ran inside a restricted frame, with a stand-in database, in Chromium. The native menus were checked by selecting each option. Safari and Firefox were not tested.
+
+## Reviewer feedback from 1.3
 
 | Feedback | What changed | What was tested | Remaining limitation |
 |---|---|---|---|
@@ -27,9 +44,10 @@ Checked on 23 December 2026. **Ready to use. Three checks still need a live acco
 | Calculation engine and workflow | 56 of 56 passed | Synthetic files |
 | Dashboard and Claude engine give the same records | 18 of 18 passed | |
 | Upload, reporting months, companies and managers in the page | 24 of 24 passed | Stand-in database |
+| Company form dropdowns | 14 of 14 passed | Stand-in database |
 | Dashboard filters, screens and exports | 21 of 21 passed | |
 | First use, demo, setup and connections | 34 of 34 passed | Stand-in database and embedding |
-| NeuroLens outputs against version 1.2 | Identical | The calculation files are unchanged |
+| NeuroLens outputs against version 1.3 | Identical | The calculation files are unchanged |
 | Verify in five minutes | 8 of 8 figures match | Expected values worked out separately from the workbook |
 | Private data, credentials, private links | None found | Both archives and the files inside them |
 

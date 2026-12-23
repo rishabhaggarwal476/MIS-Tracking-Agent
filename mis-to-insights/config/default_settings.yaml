@@ -1,0 +1,7 @@
+fiscal_year_start_month: 4
+default_currency: INR
+default_scale: lakh
+scales: {unit: 1, thousand: 1000, lakh: 100000, million: 1000000, crore: 10000000, billion: 1000000000}
+symbols: {INR: "₹", USD: "$", EUR: "€", GBP: "£", SGD: "S$", AED: "AED "}
+max_priority_concerns: 5
+demo_managers: [Portfolio Manager A, Portfolio Manager B, Portfolio Manager C]

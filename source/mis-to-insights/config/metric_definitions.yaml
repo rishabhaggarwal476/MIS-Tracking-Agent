@@ -1,0 +1,171 @@
+# MIS-to-Insights metric dictionary. Edit freely: no code change is needed to add a metric.
+# inputs:  what an MIS may contain. kind flow = summed over a quarter, stock = closing balance, ratio = revenue-weighted.
+# metrics: calculated from inputs. Functions: prev(x,n) avg(x,n) sum(x,n) growth(x,n) first(a,b,..) or0(x) pos(x) min max abs days(n) months()
+#          cu = currency units per reporting unit (1 lakh = 100000), used for per-unit economics in whole currency.
+# unit:    money | unit_money (whole currency) | pct | days | months | x | count | ratio      dir: up = higher is better, down = lower is better
+inputs:
+  revenue: {name: Revenue, kind: flow, unit: money, dir: up, aliases: [revenue, net sales, sales, operating revenue, revenue from operations, total revenue, net revenue, turnover, income from operations, total sales]}
+  recurring_revenue: {name: Monthly recurring revenue, kind: flow, unit: money, dir: up, aliases: [mrr, monthly recurring revenue, recurring revenue, subscription revenue]}
+  other_income: {name: Other income, kind: flow, unit: money, dir: neutral, aliases: [other income, non operating income, non recurring income, exceptional income]}
+  cogs: {name: Cost of goods sold, kind: flow, unit: money, dir: down, aliases: [cogs, cost of goods sold, cost of sales, cost of revenue, direct costs, cost of services]}
+  gross_profit_rep: {name: Gross profit (reported), kind: flow, unit: money, dir: up, aliases: [gross profit, gross profit reported]}
+  gross_margin_rep: {name: Gross margin (reported), kind: ratio, unit: pct, dir: up, aliases: [gross margin, gm, gross profit margin, gross margin percent]}
+  opex_rep: {name: Operating expenses excl. COGS, kind: flow, unit: money, dir: down, aliases: [operating expenses, opex, operating expenses excl cogs, operating expenses excluding cogs, operating costs, total opex, indirect expenses, overheads, opex excl cogs]}
+  total_expenses: {name: Total expenses, kind: flow, unit: money, dir: down, aliases: [total expenses, total costs, total expenditure]}
+  employee_cost: {name: Employee cost, kind: flow, unit: money, dir: down, aliases: [employee cost, employee costs, employee expenses, employee benefit expense, salaries, payroll, people cost, manpower cost]}
+  rnd: {name: R&D expense, kind: flow, unit: money, dir: neutral, aliases: [r&d, r and d, research and development, r&d expense, r&d expenses]}
+  sales_marketing: {name: Sales and marketing expense, kind: flow, unit: money, dir: neutral, aliases: [sales and marketing, sales & marketing, marketing, marketing expense, s&m, marketing spend]}
+  logistics: {name: Logistics cost, kind: flow, unit: money, dir: down, aliases: [logistics, logistics cost, logistics costs, freight, delivery cost]}
+  variable_cost: {name: Other variable costs, kind: flow, unit: money, dir: down, aliases: [variable costs, other variable costs, variable cost]}
+  ebitda_rep: {name: EBITDA (reported), kind: flow, unit: money, dir: up, aliases: [ebitda, operating ebitda, ebitda reported]}
+  depreciation: {name: Depreciation and amortisation, kind: flow, unit: money, dir: down, aliases: [depreciation, depreciation and amortisation, d&a, depreciation and amortization]}
+  ebit_rep: {name: EBIT (reported), kind: flow, unit: money, dir: up, aliases: [ebit, operating profit, profit before interest and tax]}
+  interest: {name: Interest expense, kind: flow, unit: money, dir: down, aliases: [interest, interest expense, finance cost, finance costs]}
+  pat: {name: Profit after tax, kind: flow, unit: money, dir: up, aliases: [pat, net profit, profit after tax, net income, net loss]}
+  tax_paid: {name: Tax paid, kind: flow, unit: money, dir: neutral, aliases: [tax paid, taxes paid, income tax paid]}
+  collections_rep: {name: Collections (reported), kind: flow, unit: money, dir: up, aliases: [collections, cash collections, cash collected, customer collections, collections from customers, receipts from customers]}
+  credit_sales: {name: Credit sales, kind: flow, unit: money, dir: neutral, aliases: [credit sales]}
+  receivables: {name: Receivables, kind: stock, unit: money, dir: down, aliases: [receivables, trade receivables, accounts receivable, debtors, sundry debtors, receivables month end, closing receivables, outstanding receivables]}
+  overdue_receivables: {name: Overdue receivables, kind: stock, unit: money, dir: down, aliases: [overdue receivables, overdue debtors, receivables overdue]}
+  inventory: {name: Inventory, kind: stock, unit: money, dir: neutral, aliases: [inventory, inventories, stock, closing stock]}
+  payables: {name: Payables, kind: stock, unit: money, dir: neutral, aliases: [payables, trade payables, accounts payable, creditors, sundry creditors]}
+  cash: {name: Cash balance, kind: stock, unit: money, dir: up, aliases: [cash, cash balance, cash balance month end, bank balance, cash and bank, cash and cash equivalents, cash equivalents, closing cash, cash and bank balance, closing cash balance]}
+  restricted_cash: {name: Restricted cash, kind: stock, unit: money, dir: neutral, aliases: [restricted cash, lien marked deposits, restricted cash balance]}
+  ocf_rep: {name: Operating cash flow (reported), kind: flow, unit: money, dir: up, aliases: [operating cash flow, cash flow from operations, cfo, net cash from operating activities]}
+  capex: {name: Capital expenditure, kind: flow, unit: money, dir: neutral, aliases: [capex, capital expenditure, purchase of fixed assets]}
+  equity_inflow: {name: Equity raised, kind: flow, unit: money, dir: neutral, aliases: [equity raised, fundraise, fundraising inflow, equity infusion, fund raise, funds raised, proceeds from equity, investment received]}
+  debt_drawn: {name: Debt drawn, kind: flow, unit: money, dir: neutral, aliases: [debt drawn, loan drawn, borrowings raised, debt raised, loan proceeds]}
+  debt_repaid: {name: Debt repaid, kind: flow, unit: money, dir: neutral, aliases: [debt repaid, loan repayment, repayment of borrowings, principal repayment]}
+  total_debt: {name: Total debt, kind: stock, unit: money, dir: down, aliases: [debt, total debt, borrowings, total borrowings, loans]}
+  equity: {name: Shareholders' equity, kind: stock, unit: money, dir: up, aliases: [equity, net worth, shareholders equity, shareholders funds, total equity]}
+  total_assets: {name: Total assets, kind: stock, unit: money, dir: neutral, aliases: [total assets]}
+  total_liabilities: {name: Total liabilities, kind: stock, unit: money, dir: neutral, aliases: [total liabilities]}
+  current_assets: {name: Current assets, kind: stock, unit: money, dir: neutral, aliases: [current assets, total current assets]}
+  current_liabilities: {name: Current liabilities, kind: stock, unit: money, dir: neutral, aliases: [current liabilities, total current liabilities]}
+  top_customer_pct: {name: "Largest customer, % of revenue", kind: ratio, unit: pct, dir: down, aliases: [largest customer % of revenue, largest customer, top customer, top customer % of revenue, largest customer share, customer concentration, largest customer concentration, top 1 customer]}
+  top3_pct: {name: "Top three customers, % of revenue", kind: ratio, unit: pct, dir: down, aliases: [top 3 customers, top three customers, top 3 customers % of revenue, top three customers % of revenue]}
+  top5_pct: {name: "Top five customers, % of revenue", kind: ratio, unit: pct, dir: down, aliases: [top 5 customers, top five customers, top 5 customers % of revenue, top five customers % of revenue]}
+  customers: {name: Customers, kind: stock, unit: count, dir: up, aliases: [customers, paying customers, active customers, customer count, number of customers, clients, active paying customers]}
+  employees: {name: Employees, kind: stock, unit: count, dir: neutral, aliases: [employees, headcount, employee count, number of employees, team size]}
+  sites: {name: Operating sites, kind: stock, unit: count, dir: up, role: sites, aliases: [sites, paying sites, active sites, paying hospital clinic sites, clinics, hospitals, centres, centers, stores, outlets, branches, plants, installed devices, active devices, installed base]}
+  volume: {name: Activity volume, kind: flow, unit: count, dir: up, role: volume, aliases: [volume, screenings, screenings performed, tests performed, tests, procedures, procedures performed, patients treated, patient visits, production, production volume, units produced, units sold, tonnes processed, tonnes produced, material processed, orders delivered, orders, transactions, production output]}
+  capacity: {name: Installed capacity, kind: flow, unit: count, dir: neutral, aliases: [capacity, installed capacity, monthly capacity, plant capacity, rated capacity]}
+  utilisation_rep: {name: Capacity utilisation (reported), kind: ratio, unit: pct, dir: up, aliases: [capacity utilisation, capacity utilization, utilisation, utilization, plant utilisation]}
+  scrap: {name: Scrap or waste, kind: flow, unit: count, dir: down, aliases: [scrap, waste, waste generated, waste generation, rejects, rejected units, scrap generated]}
+  raw_material: {name: Raw material consumed, kind: flow, unit: count, dir: neutral, aliases: [raw material consumed, raw material consumption, feed processed, input material]}
+  machine_hours: {name: Machine hours, kind: flow, unit: count, dir: neutral, aliases: [machine hours, machine hours run]}
+  order_book: {name: Order book, kind: stock, unit: money, dir: up, aliases: [order book, orderbook, order backlog, backlog, contracted pipeline]}
+  churn_pct: {name: Customer churn, kind: ratio, unit: pct, dir: down, aliases: [churn, churn rate, customer churn, monthly churn]}
+  nrr: {name: Net revenue retention, kind: ratio, unit: pct, dir: up, aliases: [nrr, net revenue retention, net dollar retention]}
+  new_customers: {name: New customers, kind: flow, unit: count, dir: up, aliases: [new customers, customers added, new customers acquired]}
+  gmv: {name: GMV, kind: flow, unit: money, dir: up, aliases: [gmv, gross merchandise value, gross merchandise volume]}
+  aum: {name: Assets under management, kind: stock, unit: money, dir: up, aliases: [aum, assets under management, loan book]}
+  disbursements: {name: Disbursements, kind: flow, unit: money, dir: up, aliases: [disbursements, loans disbursed, disbursement]}
+  gnpa_pct: {name: Gross NPA, kind: ratio, unit: pct, dir: down, aliases: [gnpa, gross npa, gross npas]}
+  credit_cost: {name: Credit cost, kind: flow, unit: money, dir: down, aliases: [credit cost, credit costs, provisions, loan loss provisions]}
+  returns_pct: {name: Returns, kind: ratio, unit: pct, dir: down, aliases: [returns, return rate, returns rate]}
+metrics:
+  # Revenue
+  revenue_growth: {name: Revenue growth (MoM), cat: Revenue, unit: pct, dir: up, formula: "growth(revenue,1)", desc: Change in revenue against the prior period.}
+  revenue_cmgr3: {name: Compound monthly growth (3m), cat: Revenue, unit: pct, dir: up, monthly: true, formula: "cagr(revenue,3)", desc: Compound monthly growth rate over the last three months.}
+  incremental_revenue: {name: Incremental revenue, cat: Revenue, unit: money, dir: up, formula: "revenue-prev(revenue)", desc: Revenue added against the prior period.}
+  run_rate: {name: Annualised revenue run rate, cat: Revenue, unit: money, dir: up, formula: "revenue*12/months()", desc: Current period revenue annualised. It is not recurring revenue., note: Assumes the current period repeats for a year.}
+  arr: {name: ARR, cat: Revenue, unit: money, dir: up, formula: "recurring_revenue*12/months()", desc: Monthly recurring revenue annualised.}
+  recurring_share: {name: Recurring share of revenue, cat: Revenue, unit: pct, dir: up, formula: "recurring_revenue/revenue*100", desc: Recurring revenue as a share of total revenue.}
+  revenue_ltm: {name: Revenue (last twelve months), cat: Revenue, unit: money, dir: up, monthly: true, formula: "sum(revenue,12)", desc: Sum of the last twelve months.}
+  # Profitability
+  gross_profit: {name: Gross profit, cat: Profitability, unit: money, dir: up, formula: "first(revenue-cogs,revenue*gross_margin_rep/100,gross_profit_rep)", desc: "Revenue less COGS, or revenue multiplied by reported gross margin where COGS is not supplied."}
+  gross_margin: {name: Gross margin, cat: Profitability, unit: pct, dir: up, formula: "gross_profit/revenue*100", desc: Gross profit divided by revenue.}
+  gross_margin_change_bps: {name: Gross margin change (bps), cat: Profitability, unit: bps, dir: up, formula: "(gross_margin-prev(gross_margin))*100", desc: "Movement in gross margin in basis points (1 percentage point = 100 bps)."}
+  gross_margin_3m_bps: {name: Gross margin change over 3 months (bps), cat: Profitability, unit: bps, dir: up, monthly: true, formula: "(gross_margin-prev(gross_margin,3))*100", desc: Movement in gross margin over three months.}
+  cogs_calc: {name: Cost of goods sold (derived), cat: Profitability, unit: money, dir: down, formula: "revenue-gross_profit", desc: Revenue less gross profit.}
+  opex: {name: Operating expenses excl. COGS, cat: Operating expenses, unit: money, dir: down, formula: "first(opex_rep,total_expenses-cogs)", desc: Operating expenses excluding cost of goods sold.}
+  ebitda: {name: EBITDA (estimated operating result), cat: Profitability, unit: money, dir: up, formula: "first(gross_profit-opex,ebitda_rep)", desc: Gross profit less operating expenses excluding COGS., note: "Equals EBITDA only if operating expenses exclude depreciation, interest and tax."}
+  ebitda_margin: {name: EBITDA margin, cat: Profitability, unit: pct, dir: up, formula: "ebitda/revenue*100", desc: Estimated operating result divided by revenue.}
+  ebit: {name: EBIT, cat: Profitability, unit: money, dir: up, formula: "first(ebitda-depreciation,ebit_rep)", desc: EBITDA less depreciation and amortisation.}
+  ebit_margin: {name: EBIT margin, cat: Profitability, unit: pct, dir: up, formula: "ebit/revenue*100", desc: EBIT divided by revenue.}
+  pat_margin: {name: PAT margin, cat: Profitability, unit: pct, dir: up, formula: "pat/revenue*100", desc: Profit after tax divided by revenue.}
+  contribution: {name: Contribution, cat: Profitability, unit: money, dir: up, formula: "gross_profit-first(logistics+or0(variable_cost),variable_cost)", desc: Gross profit less logistics and other variable costs.}
+  contribution_margin: {name: Contribution margin, cat: Profitability, unit: pct, dir: up, formula: "contribution/revenue*100", desc: Contribution divided by revenue.}
+  breakeven_revenue: {name: Operating break-even revenue, cat: Profitability, unit: money, dir: down, formula: "opex/pos(gross_margin)*100", desc: Revenue at which current gross margin covers current operating expenses.}
+  # Operating leverage
+  opex_coverage: {name: Gross profit cover of opex, cat: Operating leverage, unit: pct, dir: up, formula: "gross_profit/opex*100", desc: Share of operating expenses paid for by gross profit.}
+  incremental_gp: {name: Incremental gross profit, cat: Operating leverage, unit: money, dir: up, formula: "gross_profit-prev(gross_profit)", desc: Gross profit added against the prior period.}
+  incremental_opex: {name: Incremental operating expenses, cat: Operating leverage, unit: money, dir: down, formula: "opex-prev(opex)", desc: Operating expenses added against the prior period.}
+  incr_gp_per_opex: {name: Incremental gross profit per unit of incremental opex, cat: Operating leverage, unit: x, dir: up, formula: "incremental_gp/pos(incremental_opex)", desc: Above 1.0x means added cost is paying for itself in gross profit.}
+  incr_gp_per_opex_3m: {name: Incremental gross profit per unit of incremental opex (3m), cat: Operating leverage, unit: x, dir: up, monthly: true, formula: "(gross_profit-prev(gross_profit,3))/pos(opex-prev(opex,3))", desc: Three-month version. Smooths single-month noise.}
+  incr_ebitda_margin: {name: Incremental EBITDA margin, cat: Operating leverage, unit: pct, dir: up, formula: "(ebitda-prev(ebitda))/pos(incremental_revenue)*100", desc: Share of each additional unit of revenue that reaches EBITDA. Shown only when revenue grew.}
+  expense_elasticity: {name: Expense elasticity, cat: Operating leverage, unit: x, dir: down, formula: "growth(opex,1)/pos(revenue_growth)", desc: Opex growth divided by revenue growth. Shown only when revenue grew.}
+  # Opex
+  opex_growth: {name: Operating expense growth, cat: Operating expenses, unit: pct, dir: down, formula: "growth(opex,1)", desc: Change in operating expenses against the prior period.}
+  opex_to_revenue: {name: Opex to revenue, cat: Operating expenses, unit: pct, dir: down, formula: "opex/revenue*100", desc: Operating expenses divided by revenue.}
+  employee_to_revenue: {name: Employee cost to revenue, cat: Operating expenses, unit: pct, dir: down, formula: "employee_cost/revenue*100", desc: Employee cost divided by revenue.}
+  rnd_intensity: {name: R&D intensity, cat: Operating expenses, unit: pct, dir: neutral, formula: "rnd/revenue*100", desc: R&D expense divided by revenue.}
+  sm_to_revenue: {name: Sales and marketing to revenue, cat: Operating expenses, unit: pct, dir: down, formula: "sales_marketing/revenue*100", desc: Sales and marketing divided by revenue.}
+  # Cash flow
+  net_burn: {name: Net cash burn, cat: Cash flow, unit: money, dir: down, formula: "prev(cash)-cash", desc: "Opening cash less closing cash. Negative means cash increased."}
+  net_financing: {name: Net financing inflow, cat: Cash flow, unit: money, dir: neutral, formula: "first(equity_inflow+or0(debt_drawn)-or0(debt_repaid),debt_drawn-or0(debt_repaid),0-debt_repaid)", desc: Equity and debt raised less debt repaid.}
+  burn_ex_financing: {name: Cash burn before financing, cat: Cash flow, unit: money, dir: down, formula: "net_burn+or0(net_financing)", desc: Net cash burn with equity and debt flows removed., note: Equals net cash burn when the MIS reports no financing flows.}
+  operating_burn: {name: Operating burn, cat: Cash flow, unit: money, dir: down, formula: "burn_ex_financing-or0(capex)-or0(tax_paid)", desc: "Burn before financing, capital expenditure and tax.", note: "Capex, tax and financing are removed only where the MIS reports them."}
+  avg_burn_3m: {name: Average monthly burn (3m), cat: Cash flow, unit: money, dir: down, monthly: true, formula: "avg(burn_ex_financing,3)", desc: Mean burn before financing over up to three months., note: Uses fewer months when history is shorter.}
+  burn_vs_avg: {name: Burn against prior 3m average, cat: Cash flow, unit: pct, dir: down, monthly: true, formula: "(burn_ex_financing/pos(prevavg(burn_ex_financing,3))-1)*100", desc: Current burn compared with the average of the three preceding months.}
+  gross_burn: {name: Gross cash outflow, cat: Cash flow, unit: money, dir: down, formula: "collections+burn_ex_financing", desc: Cash paid out in the period before financing (collections plus burn).}
+  ocf_est: {name: Operating cash flow (estimated), cat: Cash flow, unit: money, dir: up, formula: "first(ocf_rep,ebitda-(receivables-prev(receivables))-or0(inventory-prev(inventory))+or0(payables-prev(payables)))", desc: EBITDA adjusted for working capital movement.}
+  fcf: {name: Free cash flow (estimated), cat: Cash flow, unit: money, dir: up, formula: "ocf_est-or0(capex)-or0(tax_paid)", desc: Estimated operating cash flow less capex and tax.}
+  cash_bridge_gap: {name: Unexplained cash movement, cat: Cash flow, unit: money, dir: neutral, formula: "0-burn_ex_financing-fcf", desc: Actual cash movement before financing less estimated free cash flow. Near zero means operations explain the cash movement.}
+  burn_to_revenue: {name: Burn to revenue, cat: Cash flow, unit: x, dir: down, formula: "pos(burn_ex_financing)/revenue", desc: Cash burned for each unit of revenue.}
+  burn_to_gp: {name: Burn to gross profit, cat: Cash flow, unit: x, dir: down, formula: "pos(burn_ex_financing)/pos(gross_profit)", desc: Cash burned for each unit of gross profit.}
+  # Collections and working capital
+  collections: {name: Collections, cat: Cash collections, unit: money, dir: up, formula: "first(collections_rep,prev(receivables)+first(credit_sales,revenue)-receivables)", desc: "Reported collections, or opening receivables plus credit sales less closing receivables.", note: Where credit sales are not reported total revenue is the proxy. Write-offs and customer advances would distort the estimate.}
+  collection_rate: {name: Collections to revenue, cat: Cash collections, unit: pct, dir: up, formula: "collections/revenue*100", desc: Collections divided by revenue.}
+  collection_efficiency: {name: Collection efficiency, cat: Cash collections, unit: pct, dir: up, formula: "collections/pos(prev(receivables)+first(credit_sales,revenue))*100", desc: Share of all collectable amounts (opening receivables plus sales) received in the period.}
+  receivable_days: {name: Receivable days, cat: Working capital, unit: days, dir: down, formula: "receivables/first(credit_sales,revenue)*days(1)", desc: Closing receivables divided by period sales times days in the period., note: Uses revenue as a proxy for credit sales when credit sales are not reported.}
+  receivable_days_3m: {name: Receivable days (3m sales basis), cat: Working capital, unit: days, dir: down, monthly: true, formula: "receivables/sum(revenue,3)*days(3)", desc: Closing receivables against three months of revenue. Fast growth flatters the one-month version.}
+  receivables_to_revenue_growth: {name: Receivables growth less revenue growth, cat: Working capital, unit: pp, dir: down, formula: "growth(receivables,1)-growth(revenue,1)", desc: Positive means receivables are growing faster than revenue.}
+  overdue_share: {name: Overdue share of receivables, cat: Cash collections, unit: pct, dir: down, formula: "overdue_receivables/receivables*100", desc: Overdue receivables divided by total receivables.}
+  dpo: {name: Payable days, cat: Working capital, unit: days, dir: neutral, formula: "payables/pos(cogs_calc)*days(1)", desc: Payables divided by COGS times days in the period.}
+  dio: {name: Inventory days, cat: Working capital, unit: days, dir: down, formula: "inventory/pos(cogs_calc)*days(1)", desc: Inventory divided by COGS times days in the period.}
+  inventory_turns: {name: Inventory turns (annualised), cat: Working capital, unit: x, dir: up, formula: "cogs_calc*12/months()/inventory", desc: Annualised COGS divided by inventory.}
+  ccc: {name: Cash conversion cycle, cat: Working capital, unit: days, dir: down, formula: "receivable_days+dio-dpo", desc: Receivable days plus inventory days less payable days.}
+  net_working_capital: {name: Trade working capital, cat: Working capital, unit: money, dir: neutral, formula: "receivables+inventory-payables", desc: Receivables plus inventory less payables.}
+  # Liquidity
+  available_cash: {name: Available cash, cat: Liquidity, unit: money, dir: up, formula: "cash-or0(restricted_cash)", desc: Cash balance less restricted cash., note: Assumes all cash is unrestricted unless restricted cash is reported.}
+  runway: {name: Cash runway (3m average burn), cat: Liquidity, unit: months, dir: up, monthly: true, formula: "available_cash/pos(avg_burn_3m)", desc: Available cash divided by average monthly burn. Blank when the company is generating cash.}
+  runway_latest: {name: Cash runway (latest month burn), cat: Liquidity, unit: months, dir: up, monthly: true, formula: "available_cash/pos(burn_ex_financing)", desc: Available cash divided by the latest month of burn.}
+  current_ratio: {name: Current ratio, cat: Liquidity, unit: x, dir: up, formula: "current_assets/current_liabilities", desc: Current assets divided by current liabilities.}
+  quick_ratio: {name: Quick ratio, cat: Liquidity, unit: x, dir: up, formula: "(current_assets-or0(inventory))/current_liabilities", desc: Current assets less inventory divided by current liabilities.}
+  # Capital efficiency and leverage
+  burn_multiple: {name: Burn multiple (3m), cat: Capital efficiency, unit: x, dir: down, monthly: true, formula: "sum(burn_ex_financing,3)/pos((revenue-prev(revenue,3))*12)", desc: Three months of burn divided by the annualised revenue added over the same period., note: Uses annualised revenue as a proxy for net new ARR.}
+  roce: {name: ROCE (annualised), cat: Capital efficiency, unit: pct, dir: up, formula: "ebit*12/months()/pos(equity+or0(total_debt))*100", desc: Annualised EBIT divided by equity plus debt.}
+  roic: {name: ROIC (annualised), cat: Capital efficiency, unit: pct, dir: up, formula: "ebit*12/months()/pos(equity+or0(total_debt)-cash)*100", desc: Annualised EBIT before tax divided by equity plus debt less cash., note: Pre-tax because the effective tax rate is not normally in an MIS.}
+  roe: {name: ROE (annualised), cat: Capital efficiency, unit: pct, dir: up, formula: "pat*12/months()/pos(equity)*100", desc: Annualised PAT divided by equity.}
+  asset_turnover: {name: Asset turnover (annualised), cat: Capital efficiency, unit: x, dir: up, formula: "revenue*12/months()/total_assets", desc: Annualised revenue divided by total assets.}
+  capital_intensity: {name: Capital intensity, cat: Capital efficiency, unit: pct, dir: down, formula: "capex/revenue*100", desc: Capex divided by revenue.}
+  net_debt: {name: Net debt, cat: Leverage, unit: money, dir: down, formula: "total_debt-cash", desc: Total debt less cash.}
+  debt_to_equity: {name: Debt to equity, cat: Leverage, unit: x, dir: down, formula: "total_debt/pos(equity)", desc: Total debt divided by equity.}
+  interest_coverage: {name: Interest coverage, cat: Leverage, unit: x, dir: up, formula: "ebit/pos(interest)", desc: EBIT divided by interest.}
+  dscr: {name: DSCR, cat: Leverage, unit: x, dir: up, formula: "ebitda/pos(interest+or0(debt_repaid))", desc: EBITDA divided by interest plus principal repaid.}
+  # Concentration
+  top_customer_revenue: {name: Largest customer revenue, cat: Customer concentration, unit: money, dir: neutral, formula: "revenue*top_customer_pct/100", desc: Revenue multiplied by the largest customer share.}
+  revenue_ex_top: {name: Revenue excluding largest customer, cat: Customer concentration, unit: money, dir: up, formula: "revenue-top_customer_revenue", desc: Revenue from all other customers., note: The largest customer may not be the same entity in every period.}
+  revenue_ex_top_growth: {name: Growth excluding largest customer, cat: Customer concentration, unit: pct, dir: up, formula: "growth(revenue_ex_top,1)", desc: Growth in revenue from all other customers.}
+  top_share_of_growth: {name: Largest customer share of incremental revenue, cat: Customer concentration, unit: pct, dir: down, formula: "(top_customer_revenue-prev(top_customer_revenue))/pos(incremental_revenue)*100", desc: Shown only when revenue grew. Above 100% means other customers shrank.}
+  # Productivity and unit economics ({v}, {vs}, {s} are replaced by the company's own nouns)
+  volume_per_site: {name: "{Vs} per {s}", cat: Productivity, unit: count, dir: up, formula: "volume/sites", desc: Activity volume divided by month-end operating sites., note: Month-end site count is a proxy for average active sites.}
+  revenue_per_site: {name: "Revenue per {s}", cat: Productivity, unit: money, dir: up, formula: "revenue/sites", desc: Revenue divided by month-end operating sites., note: Month-end site count is a proxy for average active sites.}
+  gp_per_site: {name: "Gross profit per {s}", cat: Productivity, unit: money, dir: up, formula: "gross_profit/sites", desc: Gross profit divided by month-end operating sites., note: Month-end site count is a proxy for average active sites.}
+  incr_revenue_per_site: {name: "Incremental revenue per added {s}", cat: Productivity, unit: money, dir: up, formula: "incremental_revenue/pos(sites-prev(sites))", desc: Revenue added divided by sites added. Shown only when sites were added.}
+  revenue_per_customer: {name: Revenue per customer, cat: Productivity, unit: money, dir: up, formula: "revenue/customers", desc: Revenue divided by customers.}
+  revenue_per_employee: {name: Revenue per employee, cat: Productivity, unit: money, dir: up, formula: "revenue/employees", desc: Revenue divided by employees.}
+  revenue_per_volume: {name: "Blended revenue per {v}", cat: Unit economics, unit: unit_money, dir: up, formula: "revenue*cu/volume", desc: "All revenue divided by activity volume, in whole currency.", note: "Blended: includes any lease, subscription or other income not charged per unit."}
+  cogs_per_volume: {name: "COGS per {v}", cat: Unit economics, unit: unit_money, dir: down, formula: "cogs_calc*cu/volume", desc: "Cost of goods sold divided by activity volume, in whole currency."}
+  gp_per_volume: {name: "Gross profit per {v}", cat: Unit economics, unit: unit_money, dir: up, formula: "gross_profit*cu/volume", desc: "Gross profit divided by activity volume, in whole currency."}
+  opex_per_volume: {name: "Operating expense per {v}", cat: Unit economics, unit: unit_money, dir: down, formula: "opex*cu/volume", desc: "Operating expenses divided by activity volume, in whole currency."}
+  ebitda_per_volume: {name: "EBITDA per {v}", cat: Unit economics, unit: unit_money, dir: up, formula: "ebitda*cu/volume", desc: "Estimated operating result divided by activity volume, in whole currency."}
+  burn_per_volume: {name: "Cash burn per {v}", cat: Unit economics, unit: unit_money, dir: down, formula: "pos(burn_ex_financing)*cu/volume", desc: "Burn before financing divided by activity volume, in whole currency."}
+  # Earnings quality
+  cash_conversion: {name: Cash conversion, cat: Earnings quality, unit: pct, dir: up, formula: "ocf_est/pos(ebitda)*100", desc: Estimated operating cash flow divided by EBITDA. Shown only when EBITDA is positive.}
+  other_income_share: {name: Other income to PAT, cat: Earnings quality, unit: pct, dir: down, formula: "other_income/pos(pat)*100", desc: Dependence of profit on non-operating income.}
+  # Order book
+  order_book_cover: {name: Order book cover, cat: Revenue, unit: months, dir: up, formula: "order_book/pos(revenue/months())", desc: Months of current revenue held in the order book.}
+  order_conversion: {name: Order book conversion, cat: Revenue, unit: pct, dir: up, formula: "revenue/pos(prev(order_book))*100", desc: Revenue as a share of the opening order book.}

@@ -1,0 +1,4 @@
+base: {revenue_growth_pct: 0, opex_growth_pct: 0, margin_change_pp: 0, capex_monthly: 0}
+downside: {delay_months: 2, avoidable_cogs_pct: 50, revenue_shock_pct: 20, margin_shock_pp: 5, concentration_trigger_pct: 30}
+fundraising: {duration_months: 6, buffer_months: 3, contingency_months: 1, target_runway_months: 18, committed_financing: 0}
+horizon_months: 24

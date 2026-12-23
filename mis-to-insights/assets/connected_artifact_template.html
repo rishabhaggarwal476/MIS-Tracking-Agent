@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample Board Notes</title>
+<style>:root{color-scheme:light;--t:#1E1E2D;--m:#1E1E2D;--l:#D9D9D9;--b:#FFFFFF;--c:#EDF5EC}h1,h2,h3{color:#023564}body{margin:0;padding:24px;background:var(--b);color:var(--t);font:15px/1.5 system-ui,sans-serif}main{max-width:720px;margin:auto}article{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:12px 16px;margin:10px 0}h1{font-size:24px;margin:0}h2{font-size:17px;margin:22px 0 0}h3{font-size:15px;margin:0}p{margin:4px 0}.m{color:var(--m);font-size:13px}</style></head><body><main>
+<h1>Sample Board Notes</h1><p class="m">Demonstration. NeuroLens is a fictional company and these notes are invented. This page exists to test a connection to MIS-to-Insights.</p>
+<h2>Notes shared with MIS-to-Insights</h2><div id="notes"></div><h2>Received from MIS-to-Insights</h2><div id="in"><p class="m">Nothing yet.</p></div></main>
+<script>/*CONNECT*/</script>
+<script>
+// Links or IDs of the dashboards that may read these notes and send records here. Nobody else gets an answer.
+const ALLOW = [/*ALLOW*/];
+const NOTES = [
+  { id: "sample-board-note-1", company: "NeuroLens", kind: "commitment", title: "Collect ₹20 lakh of overdue invoices from the largest customer", text: "The founder expects the largest customer to pay ₹20 lakh of overdue invoices by the end of December.", date: "2026-11-12", due: "2026-12", customer_specific: true, value: 20, unit: "lakh", currency: "INR", author: "Sample author", ref: "Board note, item 3" },
+  { id: "sample-board-note-2", company: "NeuroLens", kind: "claim", title: "November gross margin of 58%", text: "The founder quoted a gross margin of 58% for November.", metric: "gross_margin", value: 58, unit: "pct", period: "2026-11", date: "2026-12-04", author: "Sample author", ref: "Board note, item 5" }];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), card = n => `<article><h3>${esc(n.title)}</h3><p style="white-space:pre-line">${esc(n.text)}</p><p class="m">${esc([n.company, n.date, n.ref].filter(Boolean).join(" · "))}</p></article>`;
+document.getElementById("notes").innerHTML = NOTES.map(card).join("");
+async function received() { const db = window.claude?.use && await claude.use("db").catch(() => null); if (!db) return; const q = await db.collection("mti_inbox").get(); if (q.docs.length) document.getElementById("in").innerHTML = q.docs.map(d => card(d.data())).join(""); }
+received().catch(() => {});
+MTIConnect.start({ name: "Sample Board Notes", allow: ALLOW, find: q => NOTES.filter(n => n.company.toLowerCase() === q.company.toLowerCase() && (!q.since || (n.period || n.date).slice(0, 7) >= q.since)), save: true, onAnswer: op => op === "write" && received().catch(() => {}) });
+</script></body></html>

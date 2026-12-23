@@ -1,0 +1,11 @@
+# Default monitoring rules created for every new company. Managers can change any of them; changes apply going forward.
+# method: value | pct_change | abs_change | bps_change | streak_worse      basis: none | prev | prev_quarter | yoy | budget | aop | management | investment_case | manager | avg3 | avg6 | peak | custom
+defaults:
+  - {metric: runway, method: value, basis: none, op: "<", warning: 12, critical: 6, unit: months, level: Critical}
+  - {metric: gross_margin_3m_bps, method: value, basis: none, op: "<", warning: -300, critical: -500, unit: bps, level: Critical}
+  - {metric: top_customer_pct, method: value, basis: none, op: ">", warning: 30, critical: 50, unit: "%", level: Critical}
+  - {metric: receivable_days, method: value, basis: none, op: ">", warning: 60, critical: 90, unit: days, level: High}
+  - {metric: burn_vs_avg, method: value, basis: none, op: ">", warning: 15, critical: 30, unit: "%", level: High}
+  - {metric: revenue, method: pct_change, basis: budget, op: "<", warning: -10, critical: -20, unit: "%", level: High}
+  - {metric: collection_rate, method: value, basis: none, op: "<", warning: 85, critical: 70, unit: "%", level: High}
+materiality: {reconciliation_pct: 5, reconciliation_abs_pct_revenue: 2, unit_jump_multiple: 20}

@@ -1,0 +1,23 @@
+# Sector configuration. keywords help identify the business model; priority lists drive KPI recommendations; metrics add sector formulas.
+sectors:
+  healthcare_diagnostics: {name: Healthcare and diagnostics, keywords: [screening, patient, hospital, clinic, diagnostic, test, procedure, device], priority: [volume_per_site, revenue_per_volume, gp_per_volume, sites]}
+  manufacturing: {name: Manufacturing, keywords: [plant, production, capacity, tonne, scrap, raw material, machine], priority: [utilisation, ebitda_per_volume, scrap_rate, ccc]}
+  battery_recycling: {name: Battery recycling, keywords: [black mass, lithium, cobalt, recovery, recycl], priority: [utilisation, yield_rate, ebitda_per_volume, ccc]}
+  saas: {name: SaaS, keywords: [mrr, arr, churn, nrr, subscription, saas], priority: [arr, nrr, churn_pct, burn_multiple]}
+  lending: {name: Fintech and lending, keywords: [aum, disbursement, npa, loan book, dpd], priority: [aum, gnpa_pct, credit_cost_rate, disbursements]}
+  marketplace: {name: Marketplace, keywords: [gmv, take rate, sellers], priority: [gmv, take_rate, contribution_margin]}
+  consumer: {name: Consumer, keywords: [aov, repeat, returns, channel, orders], priority: [contribution_margin, returns_pct, revenue_per_volume]}
+  pharma_cdmo: {name: Pharma and CDMO, keywords: [cdmo, api, formulation, batch, molecule], priority: [utilisation, order_book_cover, rnd_intensity]}
+  deep_tech: {name: Deep tech, keywords: [r&d, prototype, qualification, tape-out, wafer], priority: [rnd_intensity, order_book, burn_multiple]}
+  general: {name: General, keywords: [], priority: [ebitda_margin, opex_coverage]}
+core_priority: [runway, revenue, gross_margin, collection_rate, receivable_days, top_customer_pct, burn_ex_financing]
+metrics:
+  utilisation: {name: Capacity utilisation, cat: Sector operations, unit: pct, dir: up, formula: "first(volume/capacity*100,utilisation_rep)", desc: Output divided by installed capacity.}
+  scrap_rate: {name: Scrap rate, cat: Sector operations, unit: pct, dir: down, formula: "scrap/pos(volume+scrap)*100", desc: Scrap divided by output plus scrap.}
+  yield_rate: {name: Material yield, cat: Sector operations, unit: pct, dir: up, formula: "volume/raw_material*100", desc: Output divided by raw material consumed.}
+  output_per_machine_hour: {name: Output per machine hour, cat: Sector operations, unit: count, dir: up, formula: "volume/machine_hours", desc: Output divided by machine hours.}
+  take_rate: {name: Take rate, cat: Sector operations, unit: pct, dir: up, formula: "revenue/gmv*100", desc: Revenue divided by GMV.}
+  cac: {name: Customer acquisition cost, cat: Sector operations, unit: money, dir: down, formula: "sales_marketing/pos(new_customers)", desc: Sales and marketing divided by new customers.}
+  cac_payback: {name: CAC payback, cat: Sector operations, unit: months, dir: down, formula: "cac/pos(gross_profit/months()/customers)", desc: Months of gross profit per customer needed to recover acquisition cost.}
+  ltv_to_cac: {name: LTV to CAC, cat: Sector operations, unit: x, dir: up, formula: "gross_profit/months()/customers/(pos(churn_pct)/100)/cac", desc: Gross profit per customer divided by churn and then by CAC., note: Assumes the churn reported is monthly.}
+  credit_cost_rate: {name: Credit cost (annualised), cat: Sector operations, unit: pct, dir: down, formula: "credit_cost*12/months()/aum*100", desc: Annualised credit cost divided by AUM.}
